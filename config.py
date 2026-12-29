@@ -1,0 +1,1 @@
+THEME = "themes/macchiato.py"

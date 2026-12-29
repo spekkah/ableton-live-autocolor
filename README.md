@@ -1,95 +1,148 @@
-<div style="text-align:center; border: 2px solid black; padding: 5px;">
-  <img src="AbletonColorPalette_Crop2.jpg" style="width:35%;" />
-</div>
+# Ableton AutoColor
 
+Automatically assign track colors in Ableton Live based on track names.
 
+ColorChanger is a MIDI Remote Script that automatically colors MIDI tracks, audio tracks, group tracks, and return tracks according to configurable keyword rules.
 
-# AbletonAutoColor
-![Stability Badge](https://img.shields.io/badge/-stable-blue)  
-By: Cory Boris  
-© 2023, 2024 MIT License
+## Features
 
-## Automatic Color Assignment Based On Midi or Audio Track Name In Ableton Live 11+ WITHOUT PLUGINS ;)
+- Automatic track coloring based on track names.
+- Case-insensitive keyword matching.
+- Separate color rules for macro groups, groups, utility tracks, sends, and individual tracks.
+- Support for nested group tracks.
+- Support for return tracks.
+- Automatic color assignment when loading a Live Set.
+- Configurable themes and keyword mappings.
+- Automatic detection of track renaming.
 
-\*\*for Mac or Windows\*\*
+## Color Palette
 
-### 6 Steps to setup. -note-, this assumes you are using the default user library folder. If you have moved this folder externally or otherwise, make a Remote Scripts folder inside of whatever user library folder you have pointed Ableton to, and start from step 2:
-1. Mac users:  
-   Go to `/Users/{your_username}/Music/Ableton/User Library`  
-   Windows users:  
-   Go to `\Users\[username]\Documents\Ableton\User Library`
-2. Create a folder 'Remote Scripts' if it's not already created.
-3. Create a folder titled 'ColorChanger' inside the 'Remote Scripts' folder.
-4. Download **both** .py files, "Colorchanger.py" and "\_\_init\_\_.py", and place them in the 'Remote Scripts/ColorChanger' folder.
-5. Restart or Open Ableton Live
-6. In Ableton, select ColorChanger in the "Link|Tempo|Midi" tab, and make sure the input and output are set to 'None'.
+The script uses Ableton Live's 70 color slots (indices 0–69),
+which are customized by the required Catppuccin Macchiato palette patch.
 
-**Note**: You can add the 2 mentioned files from here to their respective folders as shown by my tutorial while Ableton is open or quit, but if Ableton is open, then you *will* have to restart Ableton for the selected control surface to go into effect. The reason being is that Ableton compiles python and loads python code into memory when Ableton starts, but not after it loads up. This means for you using the software that in order to change a color layout and have the changes go into effect, you will have the restart Ableton. While I can't change the nature of how Ableton loads control surfaces, I circumvented this inconvenience with the full version of this program called 'TrueAutoColor'. The release details are at the bottom but with the full version you can change the layout without restarting Ableton.
+![Ableton Live Color Palette](assets/palette.svg)
 
-## Instructions for use:
-Rename a Midi or Audio Track and then the color is instantaneously changed afterwards. Also colors are applied when loading a set as well. Names are not case sensitive. But, you have to use your defined spelling.
+## Prerequisites
 
-The Default color choices I wrote are as follows:
+**Important: The Catppuccin Macchiato palette patch is required.**
 
-`track_colors = {
-    "drums": 69,
-    "bass": 14,
-    "guitar": 63,
-    "vocals": 13,
-    "synth": 19,
-    "hats": 15,
-    "quarternote": 7,
-    "sixteenthnote": 17,
-    "openhat": 21,
-    "kick": 29,
-    "snare": 64
-}`
+ColorChanger relies on Ableton Live's built-in color indices (0–69). It does not modify the palette itself.
 
-To add a new color and name combo to the above structure in the code, just locate the above dictionary in my script, and you simply have to follow the pattern of your desired track name in quotes "name" followed by a colon and then a number. As long as the last item in this dictionary (called a dictionary in python, json object in other languages) doesn't have a comma, then it should work. You can have different strings assigned to the same color, and as many as you want, as long as the format is: one string in quotes, colon, number, comma.  
-**Repeat of Note:** Just a reminder, you will have to restart Ableton whenever you make changes to the files downloaded here, such as intalling or updating. But with the new gui version, it will be possible to change a layout while ableton is open.
+Before installing ColorChanger, you must apply the following patch to Ableton Live:
 
-### Ableton Color Palette
-<div style="text-align:center; border: 2px solid black; padding: 5px;">
-  <img src="AbletonColorPalette_Indexed.jpg" style="width:29%;" />
-</div>
+[Catppuccin Macchiato for Ableton Live 12](https://github.com/spekkah/catppuccin-macchiato-ableton-live)
 
-If you look at the picture above, the colors start at '0' and go to '69' from top left to right. You can add as many names and colors as you want, as long as you only use numbers 0 - 69.
+The patch replaces Ableton Live's default 70 color slots with the Catppuccin Macchiato palette. Without it, ColorChanger will still assign color indices, but the resulting colors will be Ableton's default colors rather than Catppuccin Macchiato.
 
-Tested and working on Ableton 11+, but this could work for older versions if the python script were written to be backwards compatible for python 2.
+**Installation order:**
 
-**Past Fixes:**
+1. Back up your Ableton Live application.
+2. Follow the installation instructions in the palette patch repository.
+3. Install ColorChanger following the instructions below.
 
-I fixed the inability to change colors of previously named tracks on load. It now does that, yeah.
+**Platform requirements:** The palette patch modifies the ARM64 executable. On Apple Silicon, Ableton Live must run natively, not through Rosetta. See the patch repository for additional requirements.
 
-I fixed the inability to change all variations of nested group tracks. It also that does.
+## Installation
 
-Also I fixed the code preventing a user from entering a string into the dictionary containing caps without it breaking the name recognition. By default the code is not sensitive to caps. I think this makes sense because I genuinely believe the last thing someone should be concerned with when naming a track is a capital letter making the diference between a color change. That feeling at first glance feels like it wouldn't be conducive to the in the moment flow necessary when creating art.
+1. Locate your Ableton Live User Library.
+2. Open or create the `Remote Scripts` folder.
+3. Create a folder named `ColorChanger`.
+4. Copy the repository contents into that folder, preserving the directory structure.
+5. Restart Ableton Live.
+6. Open **Preferences → Link, Tempo & MIDI**.
+7. Under Control Surface, select `ColorChanger`.
+8. Set Input and Output to `None`.
 
-**Future Updates:**
+The resulting directory structure should look like this:
 
-I have officially released <a href="https://coryboris.gumroad.com/l/TrueAutoColor">TrueAutoColor</a> for both Mac AND Windows, hosted by gumroad.com - check it out!  
-I think you will like the additional features it brings, such as:  
--clips coloring automatically based on track color  
--custom layout creating software with a simple and easy to use interface accurate to the colors of Ableton Live. In other words, bijection color selection!  
--light cpu usage and, like AbletonAutoColor, **doesn't need to run in the background to change track and clip colors**  
--a NEW 'Contains Mode' which allows you to use a keyword rather than an explicit name to change track and clip colors  
--unlimited rows for unlimited keywords (a lot easier than typing into a dictionary within a python script)  
--as well as the ability to load a layout without restarting ableton  
-...and more  
-  
-But by all means keep enjoying this free version!
-However, if you purchase the full version, make sure to deselect the Control Surface named ColorChanger in Ableton's preferences before selecting the new version, named TrueAutoColor, as the free version and full version can't run at the same time.
+```text
+Remote Scripts/
+└── ColorChanger/
+    ├── __init__.py
+    ├── ColorChanger.py
+    ├── config.py
+    ├── themes/
+    │   └── macchiato.py
+    └── assets/
+        └── palette.svg
+```
 
+## Configuration
 
-**Coffees Welcome!**
-- [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4-red)](https://github.com/sponsors/CoryWBoris)
-- [![PayPal](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.me/coryboris)
-- Venmo: @Cory-Boris
-- Ethereum Address: `0x3f6af994201c17eF1E86ff057AB2a2F6CB0D1f6a`
+### Selecting a Theme
 
-And if this script means something to your workflow, consider showing your love with a star :) ⭐️
-Thank you! 🔥🥰✌🏻🙏🏻
+Edit `config.py`:
 
-**Happy Music Making,**  
--C
+```python
+THEME = "themes/macchiato.py"
+```
 
+You can create additional themes inside the `themes` directory and select them through this configuration file.
+
+### Customizing Colors
+
+Each theme contains separate mappings for different track categories:
+
+| Section       | Purpose                               |
+| ------------- | ------------------------------------- |
+| `MACROGROUPS` | Top-level groups and premaster        |
+| `GROUPS`      | Group tracks                          |
+| `UTILITY`     | Sidechain, triggers, references, etc. |
+| `SENDS`       | Return and send-related tracks        |
+| `SINGLES`     | Individual instruments and tracks     |
+
+Assign keywords to colors using the `Color` enum.
+
+For example:
+
+```python
+SINGLES = {
+    "kick": Color.RED,
+    "bass": Color.BLUE,
+    "snare": Color.PEACH,
+}
+```
+
+### Color Rows
+
+The theme uses different palette rows to visually distinguish track categories.
+
+Color indices range from `0` to `69`. The row offsets are defined in the theme file.
+
+### Applying Colors on Load
+
+```python
+APPLY_ON_LOAD = True
+```
+
+Set this to `False` to skip automatic coloring of existing tracks
+when ColorChanger initializes. Newly added or renamed tracks
+will still be colored automatically.
+
+## Usage
+
+Rename a track using a keyword defined in the active theme.
+
+Color matching is case-insensitive. When a matching keyword is found, the corresponding color is assigned automatically.
+
+## Compatibility and Testing
+
+Tested on:
+
+- macOS 27.3.1
+- Ableton Live 12.2.1 Suite
+
+Other operating systems and Ableton Live versions have not been tested.
+
+**Patch compatibility:** The patch currently targets the Ableton Live 12.2.1 Suite
+ARM64 executable. Other Live builds may not be supported.
+
+The default installation path in `patch.sh` is:
+`/Applications/Ableton Live 12 Suite.app`.
+
+Update `LIVE_APP` in the palette patch repository's `patch.sh`
+if your installation is located elsewhere.
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
