@@ -30,7 +30,7 @@ ColorChanger relies on Ableton Live's built-in color indices (0–69). It does n
 
 Before installing ColorChanger, you must apply the following patch to Ableton Live:
 
-[Catppuccin Macchiato for Ableton Live 12](https://github.com/spekkah/catppuccin-macchiato-ableton-live)
+[Catppuccin Macchiato for Ableton Live 12](https://github.com/spekkah/ableton-live-catppuccin-macchiato)
 
 The patch replaces Ableton Live's default 70 color slots with the Catppuccin Macchiato palette. Without it, ColorChanger will still assign color indices, but the resulting colors will be Ableton's default colors rather than Catppuccin Macchiato.
 
